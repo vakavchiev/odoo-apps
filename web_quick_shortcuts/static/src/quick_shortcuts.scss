@@ -1,0 +1,63 @@
+.o_quick_shortcut_img {
+    width: 18px;
+    height: 18px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+// ---- Buttons inside the top bar -------------------------------------------
+.o_quick_shortcuts {
+    .o_quick_shortcut_label {
+        max-width: 11rem;
+    }
+    .o_quick_shortcuts_overflow_count {
+        font-size: 0.8rem;
+        opacity: 0.85;
+    }
+}
+
+// ---- Separate shortcuts bar ------------------------------------------------
+.o_quick_shortcuts_bar {
+    min-height: 36px;
+    padding: 3px 8px;
+    gap: 4px;
+    background-color: $o-view-background-color;
+    border-bottom: 1px solid $border-color;
+
+    .o_quick_shortcuts_bar_items {
+        column-gap: 4px;
+    }
+
+    .o_quick_shortcuts_bar_btn,
+    .o_quick_shortcuts_bar_overflow_toggle {
+        border: 1px solid transparent;
+        border-radius: 6px;
+        color: $body-color;
+        padding: 2px 10px;
+        white-space: nowrap;
+
+        &:hover {
+            background-color: $gray-200;
+            border-color: $gray-300;
+        }
+    }
+
+    .o_quick_shortcuts_bar_btn {
+        &.active {
+            background-color: rgba($primary, 0.12);
+            border-color: rgba($primary, 0.45);
+            color: $primary;
+        }
+        .o_quick_shortcut_label {
+            max-width: 16rem;
+        }
+    }
+}
+
+.o_quick_shortcuts_dropdown {
+    min-width: 16rem;
+    max-width: 24rem;
+    .o_quick_shortcut_remove:hover {
+        color: $danger !important;
+    }
+}

@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <!-- Icon or uploaded picture of a shortcut -->
+    <t t-name="web_quick_shortcuts.ShortcutIcon">
+        <img t-if="shortcut.icon_image" class="o_quick_shortcut_img" t-att-src="qs.imageUrl(shortcut)" alt=""/>
+        <i t-else="" t-att-class="qs.iconClass(shortcut)"/>
+    </t>
+
+    <!-- Star menu in the top bar (+ shortcut buttons when position = top bar) -->
+    <t t-name="web_quick_shortcuts.Systray">
+        <div class="o_quick_shortcuts d-flex align-items-center h-100" t-ref="root">
+            <t t-if="inNavbar">
+                <t t-foreach="barShortcuts" t-as="shortcut" t-key="shortcut.id">
+                    <button type="button"
+                            class="o_quick_shortcut_btn o_nav_entry align-items-center"
+                            t-att-class="shortcut_index &lt; local.visibleCount ? 'd-flex' : 'd-none'"
+                            t-att-title="shortcut.name"
+                            t-att-data-shortcut-id="shortcut.id"
+                            t-on-click="() => qs.open(shortcut)">
+                        <t t-call="web_quick_shortcuts.ShortcutIcon"/>
+                        <span class="o_quick_shortcut_label ms-1 d-none d-xl-inline text-truncate" t-esc="shortcut.name"/>
+                    </button>
+                </t>
+                <div t-if="overflowShortcuts.length" class="o_quick_shortcuts_overflow h-100 d-flex align-items-center">
+                    <Dropdown position="'bottom-end'" menuClass="'o_quick_shortcuts_dropdown'">
+                        <button type="button" class="o_quick_shortcuts_overflow_toggle" title="More shortcuts">
+                            <i class="fa fa-angle-double-down"/>
+                            <span class="o_quick_shortcuts_overflow_count ms-1" t-esc="overflowShortcuts.length"/>
+                        </button>
+                        <t t-set-slot="content">
+                            <t t-foreach="overflowShortcuts" t-as="shortcut" t-key="shortcut.id">
+                                <DropdownItem onSelected="() => qs.open(shortcut)" class="'o_quick_shortcuts_overflow_item d-flex align-items-center'">
+                                    <t t-call="web_quick_shortcuts.ShortcutIcon"/>
+                                    <span class="flex-grow-1 text-truncate ms-2" t-esc="shortcut.name"/>
+                                </DropdownItem>
+                            </t>
+                        </t>
+                    </Dropdown>
+                </div>
+            </t>
+            <Dropdown position="'bottom-end'" menuClass="'o_quick_shortcuts_dropdown'">
+                <button type="button" class="o_quick_shortcuts_toggle" title="Shortcuts">
+                    <i class="fa fa-star-o fa-lg"/>
+                </button>
+                <t t-set-slot="content">
+                    <DropdownItem onSelected="() => qs.addCurrent()" class="'o_quick_shortcuts_add fw-bold'">
+                        <i class="fa fa-fw fa-plus me-2"/>Add current screen
+                    </DropdownItem>
+                    <t t-if="state.shortcuts.length">
+                        <div class="dropdown-divider"/>
+                        <t t-foreach="state.shortcuts" t-as="shortcut" t-key="shortcut.id">
+                            <DropdownItem onSelected="() => qs.open(shortcut)" class="'o_quick_shortcuts_item d-flex align-items-center'">
+                                <t t-call="web_quick_shortcuts.ShortcutIcon"/>
+                                <span class="flex-grow-1 text-truncate mx-2" t-esc="shortcut.name"/>
+                                <span class="o_quick_shortcut_remove text-muted px-1"
+                                      title="Remove shortcut"
+                                      t-on-click.stop="() => qs.remove(shortcut)">
+                                    <i class="fa fa-times"/>
+                                </span>
+                            </DropdownItem>
+                        </t>
+                    </t>
+                    <div class="dropdown-divider"/>
+                    <DropdownItem onSelected="() => this.toggleLayout()" class="'o_quick_shortcuts_layout'">
+                        <i t-att-class="'fa fa-fw me-2 ' + (inNavbar ? 'fa-square-o' : 'fa-check-square-o')"/>Show shortcuts in a separate bar
+                    </DropdownItem>
+                    <DropdownItem onSelected="() => qs.manage()" class="'o_quick_shortcuts_manage'">
+                        <i class="fa fa-fw fa-cog me-2"/>Manage shortcuts
+                    </DropdownItem>
+                </t>
+            </Dropdown>
+        </div>
+    </t>
+
+    <!-- Separate shortcuts bar below the top bar -->
+    <t t-name="web_quick_shortcuts.Bar">
+        <div t-if="isVisible" class="o_quick_shortcuts_bar d-flex align-items-center d-print-none">
+            <div class="o_quick_shortcuts_bar_items d-flex align-items-center flex-grow-1 overflow-hidden" t-ref="items">
+                <t t-foreach="barShortcuts" t-as="shortcut" t-key="shortcut.id">
+                    <button type="button"
+                            class="o_quick_shortcuts_bar_btn btn btn-sm align-items-center flex-shrink-0"
+                            t-att-class="{
+                                'd-flex': shortcut_index &lt; local.visibleCount,
+                                'd-none': shortcut_index &gt;= local.visibleCount,
+                                'active': isCurrent(shortcut),
+                            }"
+                            t-att-title="shortcut.name"
+                            t-att-data-shortcut-id="shortcut.id"
+                            t-on-click="() => qs.open(shortcut)">
+                        <t t-call="web_quick_shortcuts.ShortcutIcon"/>
+                        <span class="o_quick_shortcut_label ms-1 text-truncate" t-esc="shortcut.name"/>
+                    </button>
+                </t>
+            </div>
+            <div t-if="overflowShortcuts.length" class="o_quick_shortcuts_bar_overflow flex-shrink-0">
+                <Dropdown position="'bottom-end'" menuClass="'o_quick_shortcuts_dropdown'">
+                    <button type="button" class="btn btn-sm o_quick_shortcuts_bar_overflow_toggle" title="More shortcuts">
+                        <i class="fa fa-angle-double-down"/>
+                        <span class="ms-1" t-esc="overflowShortcuts.length"/>
+                    </button>
+                    <t t-set-slot="content">
+                        <t t-foreach="overflowShortcuts" t-as="shortcut" t-key="shortcut.id">
+                            <DropdownItem onSelected="() => qs.open(shortcut)" class="'o_quick_shortcuts_overflow_item d-flex align-items-center'">
+                                <t t-call="web_quick_shortcuts.ShortcutIcon"/>
+                                <span class="flex-grow-1 text-truncate ms-2" t-esc="shortcut.name"/>
+                            </DropdownItem>
+                        </t>
+                    </t>
+                </Dropdown>
+            </div>
+        </div>
+    </t>
+
+    <!-- Put the bar inside the top header, right under the main navbar -->
+    <t t-name="web_quick_shortcuts.NavBar" t-inherit="web.NavBar" t-inherit-mode="extension">
+        <xpath expr="//nav[hasclass('o_main_navbar')]" position="after">
+            <QuickShortcutsBar/>
+        </xpath>
+    </t>
+
+</templates>

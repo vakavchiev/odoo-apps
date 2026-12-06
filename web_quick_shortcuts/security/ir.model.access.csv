@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_web_quick_shortcut_user,web.quick.shortcut user,model_web_quick_shortcut,base.group_user,1,1,1,1
+access_web_quick_shortcut_setting_admin,web.quick.shortcut.setting admin,model_web_quick_shortcut_setting,base.group_system,1,1,1,1
+access_web_quick_shortcut_copy_admin,web.quick.shortcut.copy admin,model_web_quick_shortcut_copy,base.group_system,1,1,1,1

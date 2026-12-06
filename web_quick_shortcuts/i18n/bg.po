@@ -1,0 +1,389 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* web_quick_shortcuts
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-12 03:41+0000\n"
+"PO-Revision-Date: 2026-11-12 03:41+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: web_quick_shortcuts
+#: model:ir.model.fields,field_description:web_quick_shortcuts.field_web_quick_shortcut__action_id
+msgid "Action"
+msgstr "Действие"
+
+#. module: web_quick_shortcuts
+#: model:ir.model.fields,field_description:web_quick_shortcuts.field_web_quick_shortcut__action_ref
+msgid "Action (External ID)"
+msgstr "Действие (външен ID)"
+
+#. module: web_quick_shortcuts
+#. odoo-javascript
+#: code:addons/web_quick_shortcuts/static/src/quick_shortcuts.xml:0
+msgid "Add current screen"
+msgstr "Добави текущия екран"
+
+#. module: web_quick_shortcuts
+#: model:ir.model.fields,field_description:web_quick_shortcuts.field_web_quick_shortcut__menu_id
+msgid "Application"
+msgstr "Приложение"
+
+#. module: web_quick_shortcuts
+#: model:ir.model.fields,help:web_quick_shortcuts.field_web_quick_shortcut__menu_id
+msgid "Application whose menu is shown when the shortcut is opened."
+msgstr "Приложението, чието меню се показва при отваряне на бързия бутон."
+
+#. module: web_quick_shortcuts
+#: model_terms:ir.ui.view,arch_db:web_quick_shortcuts.web_quick_shortcut_copy_view_form
+msgid "Cancel"
+msgstr "Отказ"
+
+#. module: web_quick_shortcuts
+#: model_terms:ir.ui.view,arch_db:web_quick_shortcuts.web_quick_shortcut_view_form
+msgid ""
+"Click the image box on the right to upload your own picture (PNG, ICO, JPG, "
+"SVG). Without a picture, the Font Awesome icon is used, e.g. fa-truck, fa-"
+"users, fa-shopping-cart."
+msgstr ""
+"Щракнете върху квадратчето за картинка вдясно, за да качите собствена "
+"картинка (PNG, ICO, JPG, SVG). Без картинка се използва иконата от Font "
+"Awesome, напр. fa-truck, fa-users, fa-shopping-cart."
+
+#. module: web_quick_shortcuts
+#: model_terms:ir.ui.view,arch_db:web_quick_shortcuts.web_quick_shortcut_copy_view_form
+msgid "Copy"
+msgstr "Копирай"
+
+#. module: web_quick_shortcuts
+#: model:ir.model,name:web_quick_shortcuts.model_web_quick_shortcut_copy
+msgid "Copy Quick Shortcuts to Users"
+msgstr "Копиране на бързи бутони към потребители"
+
+#. module: web_quick_shortcuts
+#. odoo-python
+#: code:addons/web_quick_shortcuts/models/web_quick_shortcut.py:0
+#: model_terms:ir.ui.view,arch_db:web_quick_shortcuts.web_quick_shortcut_copy_view_form
+#: model_terms:ir.ui.view,arch_db:web_quick_shortcuts.web_quick_shortcut_view_form_admin
+#: model_terms:ir.ui.view,arch_db:web_quick_shortcuts.web_quick_shortcut_view_list_admin
+msgid "Copy to Users"
+msgstr "Копирай към потребители"
+
+#. module: web_quick_shortcuts
+#: model_terms:ir.actions.act_window,help:web_quick_shortcuts.action_all_quick_shortcuts
+msgid ""
+"Create shortcuts with \"Add current screen\" from the star menu, then use "
+"\"Copy to Users\", or import them from a file (gear icon → Import records)."
+msgstr ""
+"Създайте бутон с „Добави текущия екран“ от менюто със звездичката, после "
+"използвайте „Копирай към потребители“ или ги импортирайте от файл (зъбчатото"
+" колелце → Импортиране на записи)."
+
+#. module: web_quick_shortcuts
+#: model:ir.model.fields,field_description:web_quick_shortcuts.field_web_quick_shortcut__create_uid
+#: model:ir.model.fields,field_description:web_quick_shortcuts.field_web_quick_shortcut_copy__create_uid
+#: model:ir.model.fields,field_description:web_quick_shortcuts.field_web_quick_shortcut_setting__create_uid
+msgid "Created by"
+msgstr "Създадено от"
+
+#. module: web_quick_shortcuts
+#: model:ir.model.fields,field_description:web_quick_shortcuts.field_web_quick_shortcut__create_date
+#: model:ir.model.fields,field_description:web_quick_shortcuts.field_web_quick_shortcut_copy__create_date
+#: model:ir.model.fields,field_description:web_quick_shortcuts.field_web_quick_shortcut_setting__create_date
+msgid "Created on"
+msgstr "Създадено на"
+
+#. module: web_quick_shortcuts
+#. odoo-python
+#: code:addons/web_quick_shortcuts/wizard/copy_to_users.py:0
+msgid ""
+"Created: %(c)s, updated: %(u)s, already existing: %(s)s. The users see the "
+"changes after reloading the page."
+msgstr ""
+"Създадени: %(c)s, обновени: %(u)s, вече съществуващи: %(s)s. Потребителите "
+"виждат промените след презареждане на страницата."
+
+#. module: web_quick_shortcuts
+#: model:ir.model.fields,field_description:web_quick_shortcuts.field_web_quick_shortcut__display_name
+#: model:ir.model.fields,field_description:web_quick_shortcuts.field_web_quick_shortcut_copy__display_name
+#: model:ir.model.fields,field_description:web_quick_shortcuts.field_web_quick_shortcut_setting__display_name
+msgid "Display Name"
+msgstr "Име за показване"
+
+#. module: web_quick_shortcuts
+#: model:ir.model.fields,help:web_quick_shortcuts.field_web_quick_shortcut__icon
+msgid ""
+"Font Awesome icon class, e.g. fa-shopping-cart, fa-truck, fa-users, fa-file-"
+"text-o."
+msgstr ""
+"Клас на икона от Font Awesome, напр. fa-shopping-cart, fa-truck, fa-users, "
+"fa-file-text-o."
+
+#. module: web_quick_shortcuts
+#: model:ir.model.fields,field_description:web_quick_shortcuts.field_web_quick_shortcut__id
+#: model:ir.model.fields,field_description:web_quick_shortcuts.field_web_quick_shortcut_copy__id
+#: model:ir.model.fields,field_description:web_quick_shortcuts.field_web_quick_shortcut_setting__id
+msgid "ID"
+msgstr ""
+
+#. module: web_quick_shortcuts
+#: model:ir.model.fields,field_description:web_quick_shortcuts.field_web_quick_shortcut__icon
+msgid "Icon"
+msgstr "Икона"
+
+#. module: web_quick_shortcuts
+#: model:ir.model.fields,field_description:web_quick_shortcuts.field_web_quick_shortcut__icon_image
+msgid "Icon Image"
+msgstr "Картинка"
+
+#. module: web_quick_shortcuts
+#: model:ir.model.fields,field_description:web_quick_shortcuts.field_web_quick_shortcut_copy__existing
+msgid "If the user already has it"
+msgstr "Ако потребителят вече го има"
+
+#. module: web_quick_shortcuts
+#: model:ir.model.fields,help:web_quick_shortcuts.field_web_quick_shortcut__show_in_bar
+msgid "If unchecked, the shortcut is only listed in the star menu."
+msgstr ""
+"Ако не е отметнато, бързият бутон се вижда само в менюто със звездичката."
+
+#. module: web_quick_shortcuts
+#: model:ir.model.fields.selection,name:web_quick_shortcuts.selection__web_quick_shortcut_setting__layout__navbar
+msgid "In the top bar"
+msgstr "В горната лента"
+
+#. module: web_quick_shortcuts
+#: model:ir.model.fields.selection,name:web_quick_shortcuts.selection__web_quick_shortcut_copy__existing__skip
+msgid "Keep the user's shortcut"
+msgstr "Остави бутона на потребителя"
+
+#. module: web_quick_shortcuts
+#: model:ir.model.fields,field_description:web_quick_shortcuts.field_web_quick_shortcut__name
+msgid "Label"
+msgstr "Надпис"
+
+#. module: web_quick_shortcuts
+#: model:ir.model.fields,field_description:web_quick_shortcuts.field_web_quick_shortcut__write_uid
+#: model:ir.model.fields,field_description:web_quick_shortcuts.field_web_quick_shortcut_copy__write_uid
+#: model:ir.model.fields,field_description:web_quick_shortcuts.field_web_quick_shortcut_setting__write_uid
+msgid "Last Updated by"
+msgstr "Последно обновено от"
+
+#. module: web_quick_shortcuts
+#: model:ir.model.fields,field_description:web_quick_shortcuts.field_web_quick_shortcut__write_date
+#: model:ir.model.fields,field_description:web_quick_shortcuts.field_web_quick_shortcut_copy__write_date
+#: model:ir.model.fields,field_description:web_quick_shortcuts.field_web_quick_shortcut_setting__write_date
+msgid "Last Updated on"
+msgstr "Последно обновено на"
+
+#. module: web_quick_shortcuts
+#. odoo-javascript
+#: code:addons/web_quick_shortcuts/static/src/quick_shortcuts.xml:0
+msgid "Manage shortcuts"
+msgstr "Управление на бързите бутони"
+
+#. module: web_quick_shortcuts
+#. odoo-javascript
+#: code:addons/web_quick_shortcuts/static/src/quick_shortcuts.xml:0
+msgid "More shortcuts"
+msgstr "Още бързи бутони"
+
+#. module: web_quick_shortcuts
+#: model:ir.actions.act_window,name:web_quick_shortcuts.action_my_quick_shortcuts
+#: model_terms:ir.ui.view,arch_db:web_quick_shortcuts.web_quick_shortcut_view_search
+msgid "My Shortcuts"
+msgstr "Моите бързи бутони"
+
+#. module: web_quick_shortcuts
+#: model_terms:ir.actions.act_window,help:web_quick_shortcuts.action_all_quick_shortcuts
+#: model_terms:ir.actions.act_window,help:web_quick_shortcuts.action_my_quick_shortcuts
+msgid "No shortcuts yet"
+msgstr "Все още нямате бързи бутони"
+
+#. module: web_quick_shortcuts
+#. odoo-python
+#: code:addons/web_quick_shortcuts/wizard/copy_to_users.py:0
+msgid "Only administrators can copy shortcuts to other users."
+msgstr "Само администратор може да копира бързи бутони към други потребители."
+
+#. module: web_quick_shortcuts
+#: model:ir.model.constraint,message:web_quick_shortcuts.constraint_web_quick_shortcut_setting_user_uniq
+msgid "Only one shortcuts setting per user is allowed."
+msgstr "Позволена е само една настройка на бързите бутони за потребител."
+
+#. module: web_quick_shortcuts
+#: model_terms:ir.actions.act_window,help:web_quick_shortcuts.action_my_quick_shortcuts
+msgid ""
+"Open any screen and use the star menu in the top bar → \"Add current "
+"screen\"."
+msgstr ""
+"Отворете произволен екран и от менюто със звездичката в горната лента "
+"изберете „Добави текущия екран“."
+
+#. module: web_quick_shortcuts
+#: model:ir.model,name:web_quick_shortcuts.model_web_quick_shortcut
+#: model_terms:ir.ui.view,arch_db:web_quick_shortcuts.web_quick_shortcut_view_form
+#: model_terms:ir.ui.view,arch_db:web_quick_shortcuts.web_quick_shortcut_view_form_admin
+msgid "Quick Shortcut"
+msgstr "Бърз бутон"
+
+#. module: web_quick_shortcuts
+#: model:ir.actions.act_window,name:web_quick_shortcuts.action_all_quick_shortcuts
+#: model:ir.ui.menu,name:web_quick_shortcuts.menu_quick_shortcuts
+#: model_terms:ir.ui.view,arch_db:web_quick_shortcuts.web_quick_shortcut_view_list
+#: model_terms:ir.ui.view,arch_db:web_quick_shortcuts.web_quick_shortcut_view_list_admin
+msgid "Quick Shortcuts"
+msgstr "Бързи бутони"
+
+#. module: web_quick_shortcuts
+#: model:ir.model,name:web_quick_shortcuts.model_web_quick_shortcut_setting
+msgid "Quick Shortcuts User Setting"
+msgstr "Потребителска настройка на бързите бутони"
+
+#. module: web_quick_shortcuts
+#: model:ir.model.fields,field_description:web_quick_shortcuts.field_web_quick_shortcut__res_id
+msgid "Record ID"
+msgstr "ID на запис"
+
+#. module: web_quick_shortcuts
+#. odoo-javascript
+#: code:addons/web_quick_shortcuts/static/src/quick_shortcuts.xml:0
+msgid "Remove shortcut"
+msgstr "Премахни бързия бутон"
+
+#. module: web_quick_shortcuts
+#: model:ir.model.fields.selection,name:web_quick_shortcuts.selection__web_quick_shortcut_setting__layout__bar
+msgid "Separate bar below the top bar"
+msgstr "Отделна лента под горната"
+
+#. module: web_quick_shortcuts
+#: model:ir.model.fields,field_description:web_quick_shortcuts.field_web_quick_shortcut__sequence
+msgid "Sequence"
+msgstr "Последователност"
+
+#. module: web_quick_shortcuts
+#: model:ir.model.fields,help:web_quick_shortcuts.field_web_quick_shortcut__res_id
+msgid "Set when the shortcut opens one specific record."
+msgstr "Попълва се, когато бързият бутон отваря конкретен запис."
+
+#. module: web_quick_shortcuts
+#. odoo-javascript
+#: code:addons/web_quick_shortcuts/static/src/quick_shortcuts_service.js:0
+msgid "Shortcut"
+msgstr "Бърз бутон"
+
+#. module: web_quick_shortcuts
+#. odoo-javascript
+#: code:addons/web_quick_shortcuts/static/src/quick_shortcuts_service.js:0
+msgid "Shortcut added: %s"
+msgstr "Добавен бърз бутон: %s"
+
+#. module: web_quick_shortcuts
+#. odoo-javascript
+#: code:addons/web_quick_shortcuts/static/src/quick_shortcuts.xml:0
+#: model:ir.model.fields,field_description:web_quick_shortcuts.field_web_quick_shortcut_copy__shortcut_ids
+msgid "Shortcuts"
+msgstr "Бързи бутони"
+
+#. module: web_quick_shortcuts
+#: model:ir.model.fields,field_description:web_quick_shortcuts.field_web_quick_shortcut_setting__layout
+msgid "Shortcuts Position"
+msgstr "Място на бързите бутони"
+
+#. module: web_quick_shortcuts
+#. odoo-python
+#: code:addons/web_quick_shortcuts/wizard/copy_to_users.py:0
+msgid "Shortcuts copied"
+msgstr "Бързите бутони са копирани"
+
+#. module: web_quick_shortcuts
+#: model:ir.model.fields,field_description:web_quick_shortcuts.field_web_quick_shortcut__show_in_bar
+msgid "Show in Top Bar"
+msgstr "В горната лента"
+
+#. module: web_quick_shortcuts
+#. odoo-javascript
+#: code:addons/web_quick_shortcuts/static/src/quick_shortcuts.xml:0
+msgid "Show shortcuts in a separate bar"
+msgstr "Бързите бутони в отделна лента"
+
+#. module: web_quick_shortcuts
+#: model:ir.model.fields,help:web_quick_shortcuts.field_web_quick_shortcut__action_ref
+msgid ""
+"Technical name of the action, e.g. sale.action_orders. Used to export and "
+"import shortcuts between databases."
+msgstr ""
+"Техническо име на действието, напр. sale.action_orders. Използва се при "
+"експорт и импорт на бързи бутони между бази."
+
+#. module: web_quick_shortcuts
+#: model_terms:ir.ui.view,arch_db:web_quick_shortcuts.web_quick_shortcut_view_form_admin
+msgid ""
+"The easiest way to make a shortcut is \"Add current screen\" from the star "
+"menu and then \"Copy to Users\". Action, Application, View Type and Record "
+"ID decide which screen opens."
+msgstr ""
+"Най-лесно бутон се прави с „Добави текущия екран“ от менюто със звездичката "
+"и после „Копирай към потребители“. Действие, Приложение, Тип изглед и ID на "
+"запис определят кой екран се отваря."
+
+#. module: web_quick_shortcuts
+#. odoo-javascript
+#: code:addons/web_quick_shortcuts/static/src/quick_shortcuts_service.js:0
+msgid "This screen cannot be saved as a shortcut."
+msgstr "Този екран не може да бъде запазен като бърз бутон."
+
+#. module: web_quick_shortcuts
+#. odoo-javascript
+#: code:addons/web_quick_shortcuts/static/src/quick_shortcuts_service.js:0
+msgid "This screen is already in your shortcuts."
+msgstr "Този екран вече е сред бързите ви бутони."
+
+#. module: web_quick_shortcuts
+#. odoo-python
+#: code:addons/web_quick_shortcuts/models/web_quick_shortcut.py:0
+msgid "Unknown action: %s"
+msgstr "Непознато действие: %s"
+
+#. module: web_quick_shortcuts
+#: model:ir.model.fields.selection,name:web_quick_shortcuts.selection__web_quick_shortcut_copy__existing__update
+msgid "Update label, icon and picture"
+msgstr "Обнови надписа, иконата и картинката"
+
+#. module: web_quick_shortcuts
+#: model:ir.model.fields,help:web_quick_shortcuts.field_web_quick_shortcut__icon_image
+msgid ""
+"Upload a PNG, ICO, JPG or SVG file. When set, it is shown instead of the "
+"icon."
+msgstr ""
+"Качете PNG, ICO, JPG или SVG файл. Ако е зададена, картинката се показва "
+"вместо иконата."
+
+#. module: web_quick_shortcuts
+#: model:ir.model.fields,field_description:web_quick_shortcuts.field_web_quick_shortcut__user_id
+#: model:ir.model.fields,field_description:web_quick_shortcuts.field_web_quick_shortcut_setting__user_id
+#: model_terms:ir.ui.view,arch_db:web_quick_shortcuts.web_quick_shortcut_view_search
+msgid "User"
+msgstr "Потребител"
+
+#. module: web_quick_shortcuts
+#: model:ir.model.fields,field_description:web_quick_shortcuts.field_web_quick_shortcut_copy__user_ids
+msgid "Users"
+msgstr "Потребители"
+
+#. module: web_quick_shortcuts
+#: model:ir.model.fields,field_description:web_quick_shortcuts.field_web_quick_shortcut__view_type
+msgid "View Type"
+msgstr "Тип изглед"
+
+#. module: web_quick_shortcuts
+#: model:ir.model.fields,help:web_quick_shortcuts.field_web_quick_shortcut__view_type
+msgid "list, kanban, form, pivot, ..."
+msgstr ""

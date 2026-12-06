@@ -1,0 +1,369 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* web_quick_shortcuts
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-12 03:41+0000\n"
+"PO-Revision-Date: 2026-11-12 03:41+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: web_quick_shortcuts
+#: model:ir.model.fields,field_description:web_quick_shortcuts.field_web_quick_shortcut__action_id
+msgid "Action"
+msgstr ""
+
+#. module: web_quick_shortcuts
+#: model:ir.model.fields,field_description:web_quick_shortcuts.field_web_quick_shortcut__action_ref
+msgid "Action (External ID)"
+msgstr ""
+
+#. module: web_quick_shortcuts
+#. odoo-javascript
+#: code:addons/web_quick_shortcuts/static/src/quick_shortcuts.xml:0
+msgid "Add current screen"
+msgstr ""
+
+#. module: web_quick_shortcuts
+#: model:ir.model.fields,field_description:web_quick_shortcuts.field_web_quick_shortcut__menu_id
+msgid "Application"
+msgstr ""
+
+#. module: web_quick_shortcuts
+#: model:ir.model.fields,help:web_quick_shortcuts.field_web_quick_shortcut__menu_id
+msgid "Application whose menu is shown when the shortcut is opened."
+msgstr ""
+
+#. module: web_quick_shortcuts
+#: model_terms:ir.ui.view,arch_db:web_quick_shortcuts.web_quick_shortcut_copy_view_form
+msgid "Cancel"
+msgstr ""
+
+#. module: web_quick_shortcuts
+#: model_terms:ir.ui.view,arch_db:web_quick_shortcuts.web_quick_shortcut_view_form
+msgid ""
+"Click the image box on the right to upload your own picture (PNG, ICO, JPG, "
+"SVG). Without a picture, the Font Awesome icon is used, e.g. fa-truck, fa-"
+"users, fa-shopping-cart."
+msgstr ""
+
+#. module: web_quick_shortcuts
+#: model_terms:ir.ui.view,arch_db:web_quick_shortcuts.web_quick_shortcut_copy_view_form
+msgid "Copy"
+msgstr ""
+
+#. module: web_quick_shortcuts
+#: model:ir.model,name:web_quick_shortcuts.model_web_quick_shortcut_copy
+msgid "Copy Quick Shortcuts to Users"
+msgstr ""
+
+#. module: web_quick_shortcuts
+#. odoo-python
+#: code:addons/web_quick_shortcuts/models/web_quick_shortcut.py:0
+#: model_terms:ir.ui.view,arch_db:web_quick_shortcuts.web_quick_shortcut_copy_view_form
+#: model_terms:ir.ui.view,arch_db:web_quick_shortcuts.web_quick_shortcut_view_form_admin
+#: model_terms:ir.ui.view,arch_db:web_quick_shortcuts.web_quick_shortcut_view_list_admin
+msgid "Copy to Users"
+msgstr ""
+
+#. module: web_quick_shortcuts
+#: model_terms:ir.actions.act_window,help:web_quick_shortcuts.action_all_quick_shortcuts
+msgid ""
+"Create shortcuts with \"Add current screen\" from the star menu, then use "
+"\"Copy to Users\", or import them from a file (gear icon → Import records)."
+msgstr ""
+
+#. module: web_quick_shortcuts
+#: model:ir.model.fields,field_description:web_quick_shortcuts.field_web_quick_shortcut__create_uid
+#: model:ir.model.fields,field_description:web_quick_shortcuts.field_web_quick_shortcut_copy__create_uid
+#: model:ir.model.fields,field_description:web_quick_shortcuts.field_web_quick_shortcut_setting__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: web_quick_shortcuts
+#: model:ir.model.fields,field_description:web_quick_shortcuts.field_web_quick_shortcut__create_date
+#: model:ir.model.fields,field_description:web_quick_shortcuts.field_web_quick_shortcut_copy__create_date
+#: model:ir.model.fields,field_description:web_quick_shortcuts.field_web_quick_shortcut_setting__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: web_quick_shortcuts
+#. odoo-python
+#: code:addons/web_quick_shortcuts/wizard/copy_to_users.py:0
+msgid ""
+"Created: %(c)s, updated: %(u)s, already existing: %(s)s. The users see the "
+"changes after reloading the page."
+msgstr ""
+
+#. module: web_quick_shortcuts
+#: model:ir.model.fields,field_description:web_quick_shortcuts.field_web_quick_shortcut__display_name
+#: model:ir.model.fields,field_description:web_quick_shortcuts.field_web_quick_shortcut_copy__display_name
+#: model:ir.model.fields,field_description:web_quick_shortcuts.field_web_quick_shortcut_setting__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: web_quick_shortcuts
+#: model:ir.model.fields,help:web_quick_shortcuts.field_web_quick_shortcut__icon
+msgid ""
+"Font Awesome icon class, e.g. fa-shopping-cart, fa-truck, fa-users, fa-file-"
+"text-o."
+msgstr ""
+
+#. module: web_quick_shortcuts
+#: model:ir.model.fields,field_description:web_quick_shortcuts.field_web_quick_shortcut__id
+#: model:ir.model.fields,field_description:web_quick_shortcuts.field_web_quick_shortcut_copy__id
+#: model:ir.model.fields,field_description:web_quick_shortcuts.field_web_quick_shortcut_setting__id
+msgid "ID"
+msgstr ""
+
+#. module: web_quick_shortcuts
+#: model:ir.model.fields,field_description:web_quick_shortcuts.field_web_quick_shortcut__icon
+msgid "Icon"
+msgstr ""
+
+#. module: web_quick_shortcuts
+#: model:ir.model.fields,field_description:web_quick_shortcuts.field_web_quick_shortcut__icon_image
+msgid "Icon Image"
+msgstr ""
+
+#. module: web_quick_shortcuts
+#: model:ir.model.fields,field_description:web_quick_shortcuts.field_web_quick_shortcut_copy__existing
+msgid "If the user already has it"
+msgstr ""
+
+#. module: web_quick_shortcuts
+#: model:ir.model.fields,help:web_quick_shortcuts.field_web_quick_shortcut__show_in_bar
+msgid "If unchecked, the shortcut is only listed in the star menu."
+msgstr ""
+
+#. module: web_quick_shortcuts
+#: model:ir.model.fields.selection,name:web_quick_shortcuts.selection__web_quick_shortcut_setting__layout__navbar
+msgid "In the top bar"
+msgstr ""
+
+#. module: web_quick_shortcuts
+#: model:ir.model.fields.selection,name:web_quick_shortcuts.selection__web_quick_shortcut_copy__existing__skip
+msgid "Keep the user's shortcut"
+msgstr ""
+
+#. module: web_quick_shortcuts
+#: model:ir.model.fields,field_description:web_quick_shortcuts.field_web_quick_shortcut__name
+msgid "Label"
+msgstr ""
+
+#. module: web_quick_shortcuts
+#: model:ir.model.fields,field_description:web_quick_shortcuts.field_web_quick_shortcut__write_uid
+#: model:ir.model.fields,field_description:web_quick_shortcuts.field_web_quick_shortcut_copy__write_uid
+#: model:ir.model.fields,field_description:web_quick_shortcuts.field_web_quick_shortcut_setting__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: web_quick_shortcuts
+#: model:ir.model.fields,field_description:web_quick_shortcuts.field_web_quick_shortcut__write_date
+#: model:ir.model.fields,field_description:web_quick_shortcuts.field_web_quick_shortcut_copy__write_date
+#: model:ir.model.fields,field_description:web_quick_shortcuts.field_web_quick_shortcut_setting__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: web_quick_shortcuts
+#. odoo-javascript
+#: code:addons/web_quick_shortcuts/static/src/quick_shortcuts.xml:0
+msgid "Manage shortcuts"
+msgstr ""
+
+#. module: web_quick_shortcuts
+#. odoo-javascript
+#: code:addons/web_quick_shortcuts/static/src/quick_shortcuts.xml:0
+msgid "More shortcuts"
+msgstr ""
+
+#. module: web_quick_shortcuts
+#: model:ir.actions.act_window,name:web_quick_shortcuts.action_my_quick_shortcuts
+#: model_terms:ir.ui.view,arch_db:web_quick_shortcuts.web_quick_shortcut_view_search
+msgid "My Shortcuts"
+msgstr ""
+
+#. module: web_quick_shortcuts
+#: model_terms:ir.actions.act_window,help:web_quick_shortcuts.action_all_quick_shortcuts
+#: model_terms:ir.actions.act_window,help:web_quick_shortcuts.action_my_quick_shortcuts
+msgid "No shortcuts yet"
+msgstr ""
+
+#. module: web_quick_shortcuts
+#. odoo-python
+#: code:addons/web_quick_shortcuts/wizard/copy_to_users.py:0
+msgid "Only administrators can copy shortcuts to other users."
+msgstr ""
+
+#. module: web_quick_shortcuts
+#: model:ir.model.constraint,message:web_quick_shortcuts.constraint_web_quick_shortcut_setting_user_uniq
+msgid "Only one shortcuts setting per user is allowed."
+msgstr ""
+
+#. module: web_quick_shortcuts
+#: model_terms:ir.actions.act_window,help:web_quick_shortcuts.action_my_quick_shortcuts
+msgid ""
+"Open any screen and use the star menu in the top bar → \"Add current "
+"screen\"."
+msgstr ""
+
+#. module: web_quick_shortcuts
+#: model:ir.model,name:web_quick_shortcuts.model_web_quick_shortcut
+#: model_terms:ir.ui.view,arch_db:web_quick_shortcuts.web_quick_shortcut_view_form
+#: model_terms:ir.ui.view,arch_db:web_quick_shortcuts.web_quick_shortcut_view_form_admin
+msgid "Quick Shortcut"
+msgstr ""
+
+#. module: web_quick_shortcuts
+#: model:ir.actions.act_window,name:web_quick_shortcuts.action_all_quick_shortcuts
+#: model:ir.ui.menu,name:web_quick_shortcuts.menu_quick_shortcuts
+#: model_terms:ir.ui.view,arch_db:web_quick_shortcuts.web_quick_shortcut_view_list
+#: model_terms:ir.ui.view,arch_db:web_quick_shortcuts.web_quick_shortcut_view_list_admin
+msgid "Quick Shortcuts"
+msgstr ""
+
+#. module: web_quick_shortcuts
+#: model:ir.model,name:web_quick_shortcuts.model_web_quick_shortcut_setting
+msgid "Quick Shortcuts User Setting"
+msgstr ""
+
+#. module: web_quick_shortcuts
+#: model:ir.model.fields,field_description:web_quick_shortcuts.field_web_quick_shortcut__res_id
+msgid "Record ID"
+msgstr ""
+
+#. module: web_quick_shortcuts
+#. odoo-javascript
+#: code:addons/web_quick_shortcuts/static/src/quick_shortcuts.xml:0
+msgid "Remove shortcut"
+msgstr ""
+
+#. module: web_quick_shortcuts
+#: model:ir.model.fields.selection,name:web_quick_shortcuts.selection__web_quick_shortcut_setting__layout__bar
+msgid "Separate bar below the top bar"
+msgstr ""
+
+#. module: web_quick_shortcuts
+#: model:ir.model.fields,field_description:web_quick_shortcuts.field_web_quick_shortcut__sequence
+msgid "Sequence"
+msgstr ""
+
+#. module: web_quick_shortcuts
+#: model:ir.model.fields,help:web_quick_shortcuts.field_web_quick_shortcut__res_id
+msgid "Set when the shortcut opens one specific record."
+msgstr ""
+
+#. module: web_quick_shortcuts
+#. odoo-javascript
+#: code:addons/web_quick_shortcuts/static/src/quick_shortcuts_service.js:0
+msgid "Shortcut"
+msgstr ""
+
+#. module: web_quick_shortcuts
+#. odoo-javascript
+#: code:addons/web_quick_shortcuts/static/src/quick_shortcuts_service.js:0
+msgid "Shortcut added: %s"
+msgstr ""
+
+#. module: web_quick_shortcuts
+#. odoo-javascript
+#: code:addons/web_quick_shortcuts/static/src/quick_shortcuts.xml:0
+#: model:ir.model.fields,field_description:web_quick_shortcuts.field_web_quick_shortcut_copy__shortcut_ids
+msgid "Shortcuts"
+msgstr ""
+
+#. module: web_quick_shortcuts
+#: model:ir.model.fields,field_description:web_quick_shortcuts.field_web_quick_shortcut_setting__layout
+msgid "Shortcuts Position"
+msgstr ""
+
+#. module: web_quick_shortcuts
+#. odoo-python
+#: code:addons/web_quick_shortcuts/wizard/copy_to_users.py:0
+msgid "Shortcuts copied"
+msgstr ""
+
+#. module: web_quick_shortcuts
+#: model:ir.model.fields,field_description:web_quick_shortcuts.field_web_quick_shortcut__show_in_bar
+msgid "Show in Top Bar"
+msgstr ""
+
+#. module: web_quick_shortcuts
+#. odoo-javascript
+#: code:addons/web_quick_shortcuts/static/src/quick_shortcuts.xml:0
+msgid "Show shortcuts in a separate bar"
+msgstr ""
+
+#. module: web_quick_shortcuts
+#: model:ir.model.fields,help:web_quick_shortcuts.field_web_quick_shortcut__action_ref
+msgid ""
+"Technical name of the action, e.g. sale.action_orders. Used to export and "
+"import shortcuts between databases."
+msgstr ""
+
+#. module: web_quick_shortcuts
+#: model_terms:ir.ui.view,arch_db:web_quick_shortcuts.web_quick_shortcut_view_form_admin
+msgid ""
+"The easiest way to make a shortcut is \"Add current screen\" from the star "
+"menu and then \"Copy to Users\". Action, Application, View Type and Record "
+"ID decide which screen opens."
+msgstr ""
+
+#. module: web_quick_shortcuts
+#. odoo-javascript
+#: code:addons/web_quick_shortcuts/static/src/quick_shortcuts_service.js:0
+msgid "This screen cannot be saved as a shortcut."
+msgstr ""
+
+#. module: web_quick_shortcuts
+#. odoo-javascript
+#: code:addons/web_quick_shortcuts/static/src/quick_shortcuts_service.js:0
+msgid "This screen is already in your shortcuts."
+msgstr ""
+
+#. module: web_quick_shortcuts
+#. odoo-python
+#: code:addons/web_quick_shortcuts/models/web_quick_shortcut.py:0
+msgid "Unknown action: %s"
+msgstr ""
+
+#. module: web_quick_shortcuts
+#: model:ir.model.fields.selection,name:web_quick_shortcuts.selection__web_quick_shortcut_copy__existing__update
+msgid "Update label, icon and picture"
+msgstr ""
+
+#. module: web_quick_shortcuts
+#: model:ir.model.fields,help:web_quick_shortcuts.field_web_quick_shortcut__icon_image
+msgid ""
+"Upload a PNG, ICO, JPG or SVG file. When set, it is shown instead of the "
+"icon."
+msgstr ""
+
+#. module: web_quick_shortcuts
+#: model:ir.model.fields,field_description:web_quick_shortcuts.field_web_quick_shortcut__user_id
+#: model:ir.model.fields,field_description:web_quick_shortcuts.field_web_quick_shortcut_setting__user_id
+#: model_terms:ir.ui.view,arch_db:web_quick_shortcuts.web_quick_shortcut_view_search
+msgid "User"
+msgstr ""
+
+#. module: web_quick_shortcuts
+#: model:ir.model.fields,field_description:web_quick_shortcuts.field_web_quick_shortcut_copy__user_ids
+msgid "Users"
+msgstr ""
+
+#. module: web_quick_shortcuts
+#: model:ir.model.fields,field_description:web_quick_shortcuts.field_web_quick_shortcut__view_type
+msgid "View Type"
+msgstr ""
+
+#. module: web_quick_shortcuts
+#: model:ir.model.fields,help:web_quick_shortcuts.field_web_quick_shortcut__view_type
+msgid "list, kanban, form, pivot, ..."
+msgstr ""

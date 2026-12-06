@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="web_quick_shortcut_view_list" model="ir.ui.view">
+        <field name="name">web.quick.shortcut.list</field>
+        <field name="model">web.quick.shortcut</field>
+        <field name="arch" type="xml">
+            <list string="Quick Shortcuts" create="false">
+                <field name="sequence" widget="handle"/>
+                <field name="icon_image" widget="image" options="{'size': [24, 24]}" nolabel="1"/>
+                <field name="name"/>
+                <field name="icon"/>
+                <field name="show_in_bar"/>
+                <field name="menu_id" readonly="1"/>
+                <field name="action_id" readonly="1"/>
+                <field name="view_type" readonly="1" optional="hide"/>
+                <field name="res_id" readonly="1" optional="hide"/>
+                <field name="user_id" readonly="1" groups="base.group_system"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="web_quick_shortcut_view_form" model="ir.ui.view">
+        <field name="name">web.quick.shortcut.form</field>
+        <field name="model">web.quick.shortcut</field>
+        <field name="arch" type="xml">
+            <form string="Quick Shortcut" create="false">
+                <sheet>
+                    <field name="icon_image" widget="image" class="oe_avatar" options="{'size': [64, 64], 'accepted_file_extensions': '.png,.ico,.jpg,.jpeg,.gif,.svg,.webp'}"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="show_in_bar"/>
+                            <field name="icon" invisible="icon_image"/>
+                        </group>
+                        <group>
+                            <field name="menu_id" readonly="1"/>
+                            <field name="action_id" readonly="1"/>
+                            <field name="view_type" readonly="1"/>
+                            <field name="res_id" readonly="1" invisible="not res_id"/>
+                            <field name="user_id" readonly="1" groups="base.group_system"/>
+                        </group>
+                    </group>
+                    <div class="text-muted">
+                        Click the image box on the right to upload your own picture (PNG, ICO, JPG, SVG). Without a picture, the Font Awesome icon is used, e.g. fa-truck, fa-users, fa-shopping-cart.
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+
+    <!-- Administrators: every field editable, create and import allowed -->
+    <record id="web_quick_shortcut_view_list_admin" model="ir.ui.view">
+        <field name="name">web.quick.shortcut.list.admin</field>
+        <field name="model">web.quick.shortcut</field>
+        <field name="priority">20</field>
+        <field name="arch" type="xml">
+            <list string="Quick Shortcuts" multi_edit="1">
+                <header>
+                    <button name="action_open_copy_wizard" type="object" string="Copy to Users"
+                            class="btn-secondary" icon="fa-copy"/>
+                </header>
+                <field name="sequence" widget="handle"/>
+                <field name="icon_image" widget="image" options="{'size': [24, 24]}" nolabel="1"/>
+                <field name="name"/>
+                <field name="user_id" widget="many2one_avatar_user"/>
+                <field name="icon" optional="show"/>
+                <field name="show_in_bar"/>
+                <field name="menu_id" optional="show"/>
+                <field name="action_id" optional="show"/>
+                <field name="action_ref" optional="hide"/>
+                <field name="view_type" optional="hide"/>
+                <field name="res_id" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="web_quick_shortcut_view_form_admin" model="ir.ui.view">
+        <field name="name">web.quick.shortcut.form.admin</field>
+        <field name="model">web.quick.shortcut</field>
+        <field name="priority">20</field>
+        <field name="arch" type="xml">
+            <form string="Quick Shortcut">
+                <header>
+                    <button name="action_open_copy_wizard" type="object" string="Copy to Users"
+                            icon="fa-copy" invisible="not id"/>
+                </header>
+                <sheet>
+                    <field name="icon_image" widget="image" class="oe_avatar" options="{'size': [64, 64], 'accepted_file_extensions': '.png,.ico,.jpg,.jpeg,.gif,.svg,.webp'}"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="user_id" widget="many2one_avatar_user" options="{'no_create': True}"/>
+                            <field name="show_in_bar"/>
+                            <field name="icon" invisible="icon_image"/>
+                            <field name="sequence"/>
+                        </group>
+                        <group>
+                            <field name="action_id" options="{'no_create': True}"/>
+                            <field name="action_ref"/>
+                            <field name="menu_id" options="{'no_create': True}"/>
+                            <field name="view_type"/>
+                            <field name="res_id"/>
+                        </group>
+                    </group>
+                    <div class="text-muted">
+                        The easiest way to make a shortcut is "Add current screen" from the star menu and then "Copy to Users". Action, Application, View Type and Record ID decide which screen opens.
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="web_quick_shortcut_copy_view_form" model="ir.ui.view">
+        <field name="name">web.quick.shortcut.copy.form</field>
+        <field name="model">web.quick.shortcut.copy</field>
+        <field name="arch" type="xml">
+            <form string="Copy to Users">
+                <group>
+                    <field name="shortcut_ids" widget="many2many_tags" readonly="1"/>
+                    <field name="user_ids" widget="many2many_tags_avatar" options="{'no_create': True}"/>
+                    <field name="existing" widget="radio"/>
+                </group>
+                <footer>
+                    <button name="action_copy" type="object" string="Copy" class="btn-primary"/>
+                    <button string="Cancel" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="web_quick_shortcut_view_search" model="ir.ui.view">
+        <field name="name">web.quick.shortcut.search</field>
+        <field name="model">web.quick.shortcut</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="user_id"/>
+                <filter name="my" string="My Shortcuts" domain="[('user_id', '=', uid)]"/>
+                <group>
+                    <filter name="group_user" string="User" context="{'group_by': 'user_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Opened from the star menu: the current user's shortcuts -->
+    <record id="action_my_quick_shortcuts" model="ir.actions.act_window">
+        <field name="name">My Shortcuts</field>
+        <field name="res_model">web.quick.shortcut</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('user_id', '=', uid)]</field>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'list', 'view_id': ref('web_quick_shortcut_view_list')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('web_quick_shortcut_view_form')})]"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No shortcuts yet</p>
+            <p>Open any screen and use the star menu in the top bar → "Add current screen".</p>
+        </field>
+    </record>
+
+    <!-- Administrators: everybody's shortcuts -->
+    <record id="action_all_quick_shortcuts" model="ir.actions.act_window">
+        <field name="name">Quick Shortcuts</field>
+        <field name="res_model">web.quick.shortcut</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_group_user': 1}</field>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'list', 'view_id': ref('web_quick_shortcut_view_list_admin')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('web_quick_shortcut_view_form_admin')})]"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No shortcuts yet</p>
+            <p>Create shortcuts with "Add current screen" from the star menu, then use "Copy to Users", or import them from a file (gear icon → Import records).</p>
+        </field>
+    </record>
+
+    <menuitem id="menu_quick_shortcuts"
+              name="Quick Shortcuts"
+              parent="base.menu_users"
+              action="action_all_quick_shortcuts"
+              groups="base.group_system"
+              sequence="90"/>
+
+    <!-- Готов списък за експорт, който после може да се импортира и в друга база -->
+    <record id="export_quick_shortcuts" model="ir.exports">
+        <field name="name">Бързи бутони (за импорт)</field>
+        <field name="resource">web.quick.shortcut</field>
+    </record>
+    <record id="export_quick_shortcuts_name" model="ir.exports.line"><field name="export_id" ref="export_quick_shortcuts"/><field name="name">name</field></record>
+    <record id="export_quick_shortcuts_user" model="ir.exports.line"><field name="export_id" ref="export_quick_shortcuts"/><field name="name">user_id</field></record>
+    <record id="export_quick_shortcuts_action" model="ir.exports.line"><field name="export_id" ref="export_quick_shortcuts"/><field name="name">action_ref</field></record>
+    <record id="export_quick_shortcuts_menu" model="ir.exports.line"><field name="export_id" ref="export_quick_shortcuts"/><field name="name">menu_id/id</field></record>
+    <record id="export_quick_shortcuts_view" model="ir.exports.line"><field name="export_id" ref="export_quick_shortcuts"/><field name="name">view_type</field></record>
+    <record id="export_quick_shortcuts_res" model="ir.exports.line"><field name="export_id" ref="export_quick_shortcuts"/><field name="name">res_id</field></record>
+    <record id="export_quick_shortcuts_icon" model="ir.exports.line"><field name="export_id" ref="export_quick_shortcuts"/><field name="name">icon</field></record>
+    <record id="export_quick_shortcuts_img" model="ir.exports.line"><field name="export_id" ref="export_quick_shortcuts"/><field name="name">icon_image</field></record>
+    <record id="export_quick_shortcuts_bar" model="ir.exports.line"><field name="export_id" ref="export_quick_shortcuts"/><field name="name">show_in_bar</field></record>
+    <record id="export_quick_shortcuts_seq" model="ir.exports.line"><field name="export_id" ref="export_quick_shortcuts"/><field name="name">sequence</field></record>
+</odoo>
