@@ -152,6 +152,38 @@ export const quickShortcutsService = {
                 await action.doAction(shortcut.action_id[0], options);
             },
 
+            /**
+             * Moves a shortcut right after `previousId` (or right before `nextId`
+             * when it was dropped first) and saves the new order.
+             */
+            async move(shortcutId, previousId, nextId) {
+                const list = [...state.shortcuts];
+                const from = list.findIndex((s) => s.id === shortcutId);
+                if (from < 0) {
+                    return;
+                }
+                const [moved] = list.splice(from, 1);
+                let to;
+                if (previousId) {
+                    to = list.findIndex((s) => s.id === previousId) + 1;
+                } else if (nextId) {
+                    to = list.findIndex((s) => s.id === nextId);
+                }
+                if (to === undefined || to < 0) {
+                    return;
+                }
+                list.splice(to, 0, moved);
+                state.shortcuts = list;
+                try {
+                    await orm.call(MODEL, "set_order", [list.map((s) => s.id)]);
+                } catch {
+                    notification.add(_t("Could not save the new order of the shortcuts."), {
+                        type: "danger",
+                    });
+                    await load();
+                }
+            },
+
             async remove(shortcut) {
                 await orm.unlink(MODEL, [shortcut.id]);
                 await load();

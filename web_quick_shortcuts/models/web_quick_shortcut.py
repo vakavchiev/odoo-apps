@@ -131,6 +131,20 @@ class WebQuickShortcut(models.Model):
         return layout
 
     @api.model
+    def set_order(self, ids):
+        """Saves the order of the current user's shortcuts (drag and drop in the bar)."""
+        shortcuts = self.browse(ids).exists().filtered(lambda s: s.user_id.id == self.env.uid)
+        by_id = {s.id: s for s in shortcuts}
+        sequence = 10
+        for sc_id in ids:
+            sc = by_id.get(sc_id)
+            if sc:
+                if sc.sequence != sequence:
+                    sc.sequence = sequence
+                sequence += 10
+        return True
+
+    @api.model
     def default_icon_for_view(self, view_type):
         return {
             "list": "fa-list",

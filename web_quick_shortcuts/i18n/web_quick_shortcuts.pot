@@ -367,3 +367,9 @@ msgstr ""
 #: model:ir.model.fields,help:web_quick_shortcuts.field_web_quick_shortcut__view_type
 msgid "list, kanban, form, pivot, ..."
 msgstr ""
+
+#. module: web_quick_shortcuts
+#. odoo-javascript
+#: code:addons/web_quick_shortcuts/static/src/quick_shortcuts_service.js:0
+msgid "Could not save the new order of the shortcuts."
+msgstr ""

@@ -9,6 +9,7 @@ import { debounce } from "@web/core/utils/timing";
 import { patch } from "@web/core/utils/patch";
 import { NavBar } from "@web/webclient/navbar/navbar";
 import { countFitting, naturalWidths } from "./overflow_layout";
+import { useSortableShortcuts } from "./sortable_shortcuts";
 
 const OVERFLOW_TOGGLE_WIDTH = 56;
 
@@ -26,6 +27,12 @@ export class QuickShortcutsBar extends Component {
         this.state = useState(this.qs.state);
         this.itemsRef = useRef("items");
         this.local = useState({ visibleCount: 0 });
+
+        useSortableShortcuts({
+            ref: this.itemsRef,
+            elements: ".o_quick_shortcuts_bar_btn:not(.d-none)",
+            qs: this.qs,
+        });
 
         const scheduleLayout = () => browser.requestAnimationFrame(() => this.computeLayout());
         useExternalListener(window, "resize", debounce(scheduleLayout, 120));

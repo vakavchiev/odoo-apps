@@ -16,6 +16,7 @@ import { DropdownItem } from "@web/core/dropdown/dropdown_item";
 import { browser } from "@web/core/browser/browser";
 import { debounce } from "@web/core/utils/timing";
 import { countFitting, naturalWidths } from "./overflow_layout";
+import { useSortableShortcuts } from "./sortable_shortcuts";
 
 // Width reserved for the "»" overflow toggle when it is not rendered yet.
 const OVERFLOW_TOGGLE_WIDTH = 40;
@@ -37,6 +38,13 @@ export class QuickShortcutsSystray extends Component {
         this.ui = useService("ui");
         this.rootRef = useRef("root");
         this.local = useState({ visibleCount: 0 });
+
+        useSortableShortcuts({
+            ref: this.rootRef,
+            elements: ".o_quick_shortcut_btn:not(.d-none)",
+            enable: () => this.inNavbar && !this.ui.isSmall,
+            qs: this.qs,
+        });
 
         const scheduleLayout = () => browser.requestAnimationFrame(() => this.computeLayout());
         this.debouncedLayout = debounce(scheduleLayout, 120);

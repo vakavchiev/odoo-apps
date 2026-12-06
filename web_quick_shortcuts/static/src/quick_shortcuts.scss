@@ -61,3 +61,18 @@
         color: $danger !important;
     }
 }
+
+// ---- Drag and drop ordering ------------------------------------------------
+.o_quick_shortcut_placeholder {
+    border: 1px dashed rgba($primary, 0.6) !important;
+    border-radius: 6px;
+    background-color: rgba($primary, 0.06);
+}
+
+.o_quick_shortcut_dragging {
+    opacity: 0.85;
+    border-radius: 6px;
+    background-color: $o-view-background-color;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    z-index: 1100;
+}
