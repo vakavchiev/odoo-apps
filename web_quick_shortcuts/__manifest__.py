@@ -1,31 +1,31 @@
 {
-    "name": "Бързи бутони (Quick Shortcuts)",
-    "summary": "Модул, създаден от Комрекс: лични бързи бутони към най-използваните екрани в Odoo",
+    "name": "Quick Shortcuts",
+    "summary": "Personal one-click shortcut buttons to your most used Odoo screens",
     "description": """
-Бързи бутони
-============
-Модул, създаден от Комрекс.
+Quick Shortcuts
+===============
+Module developed by Comrex.
 
-Всеки потребител може да закачи екраните, които ползва най-често (напр. Продажби > Поръчки,
-Инвентар > Приемания, конкретна карта на клиент), като бутони в горната част на Odoo.
+Every user can pin the screens they use most often (e.g. Sales > Orders,
+Inventory > Receipts, a specific customer record) as buttons at the top of Odoo.
 
-* „Добави текущия екран“ от менюто със звездичката горе вдясно
-* Бутоните са лични за всеки потребител
-* Отделна лента под горното меню (по подразбиране) или бутони в горното меню – по избор на потребителя
-* Бутоните, които не се побират, отиват в падащо меню „още“
-* Собствена картинка (PNG, ICO, JPG, SVG) или икона Font Awesome и надпис; подреждане с влачене
+* "Add current screen" from the star menu in the top-right corner
+* Shortcuts are personal for each user
+* Separate bar below the top menu (default) or buttons inside the top menu - user's choice
+* Buttons that do not fit are moved to a "more" dropdown
+* Custom image (PNG, ICO, JPG, SVG) or Font Awesome icon and label; drag-and-drop ordering
 
-За администратора:
+For administrators:
 
-* Управление на бързите бутони на всички потребители – смяна на потребителя, екрана, иконата и реда
-* „Копирай към потребители“ – един или няколко бутона наведнъж към избрани потребители
-* Експорт и импорт на бързи бутони (зъбчатото колелце > Експорт / Импортиране на записи)
+* Manage the shortcuts of all users - change user, screen, icon and order
+* "Copy to users" - copy one or several shortcuts at once to selected users
+* Export and import shortcuts (gear icon > Export / Import records)
 """,
     "version": "18.0.3.0.0",
     "category": "Productivity",
     "license": "LGPL-3",
-    "author": "Комрекс",
-    "maintainer": "Комрекс",
+    "author": "Comrex",
+    "maintainer": "Comrex",
     "depends": ["web"],
     "data": [
         "security/ir.model.access.csv",
