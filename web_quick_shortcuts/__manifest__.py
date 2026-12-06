@@ -24,6 +24,7 @@ For administrators:
     "version": "18.0.3.0.0",
     "category": "Productivity",
     "license": "LGPL-3",
+    "images": ["static/description/banner.png"],
     "author": "Comrex",
     "maintainer": "Comrex",
     "depends": ["web"],
