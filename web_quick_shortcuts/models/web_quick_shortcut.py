@@ -32,8 +32,8 @@ class WebQuickShortcut(models.Model):
     view_type = fields.Char(string="View Type", help="list, kanban, form, pivot, ...")
     res_id = fields.Integer(string="Record ID", help="Set when the shortcut opens one specific record.")
     icon = fields.Char(
-        default="fa-star",
-        help="Font Awesome icon class, e.g. fa-shopping-cart, fa-truck, fa-users, fa-file-text-o.",
+        default="star",
+        help="Icon name from Material Symbols (fonts.google.com/icons), e.g. shopping_cart, local_shipping, group, description.",
     )
     icon_image = fields.Image(
         string="Icon Image",
@@ -147,10 +147,10 @@ class WebQuickShortcut(models.Model):
     @api.model
     def default_icon_for_view(self, view_type):
         return {
-            "list": "fa-list",
-            "kanban": "fa-th-large",
-            "form": "fa-file-text-o",
-            "calendar": "fa-calendar",
-            "pivot": "fa-table",
-            "graph": "fa-bar-chart",
-        }.get(view_type or "", "fa-star")
+            "list": "list",
+            "kanban": "grid_view",
+            "form": "description",
+            "calendar": "calendar_month",
+            "pivot": "table_chart",
+            "graph": "bar_chart",
+        }.get(view_type or "", "star")

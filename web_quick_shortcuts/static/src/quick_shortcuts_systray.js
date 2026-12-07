@@ -1,4 +1,4 @@
-import { Component, onMounted, onWillUnmount, proxy, signal, useListener, useOnChange } from "@odoo/owl";
+import { Component, onMounted, onPatched, onWillUnmount, proxy, signal, useListener } from "@odoo/owl";
 import { registry } from "@web/core/registry";
 import { useService } from "@web/core/utils/hooks";
 import { Dropdown } from "@web/core/dropdown/dropdown";
@@ -41,15 +41,7 @@ export class QuickShortcutsSystray extends Component {
             this.debouncedLayout.cancel();
         });
         onMounted(scheduleLayout);
-        useOnChange(
-            () => [
-                this.state.layout,
-                this.barShortcuts.map((s) => `${s.id}:${s.name}:${s.write_date}`).join(","),
-            ],
-            () => {
-                scheduleLayout();
-            }
-        );
+        onPatched(scheduleLayout);
     }
 
     get inNavbar() {

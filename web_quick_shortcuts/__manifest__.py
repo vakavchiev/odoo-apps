@@ -13,7 +13,7 @@ Inventory > Receipts, a specific customer record) as buttons at the top of Odoo.
 * Shortcuts are personal for each user
 * Separate bar below the top menu (default) or buttons inside the top menu - user's choice
 * Buttons that do not fit are moved to a "more" dropdown
-* Custom image (PNG, ICO, JPG, SVG) or Font Awesome icon and label; drag-and-drop ordering
+* Custom image (PNG, ICO, JPG, SVG) or Material Symbols icon and label; drag-and-drop ordering
 
 For administrators:
 
@@ -21,7 +21,7 @@ For administrators:
 * "Copy to users" - copy one or several shortcuts at once to selected users
 * Export and import shortcuts (gear icon > Export / Import records)
 """,
-    "version": "20.0.3.1.2",
+    "version": "20.0.3.1.4",
     "category": "Productivity",
     "license": "LGPL-3",
     "images": ["static/description/banner.png"],

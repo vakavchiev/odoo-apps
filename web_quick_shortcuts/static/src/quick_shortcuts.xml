@@ -4,7 +4,7 @@
     <!-- Icon or uploaded picture of a shortcut -->
     <t t-name="web_quick_shortcuts.ShortcutIcon">
         <img t-if="shortcut.icon_image" class="o_quick_shortcut_img" t-att-src="this.qs.imageUrl(shortcut)" alt="" draggable="false"/>
-        <i t-else="" t-att-class="this.qs.iconClass(shortcut)"/>
+        <i t-else="" class="oi oi-fw" t-att-data-icon="this.qs.iconName(shortcut)"/>
     </t>
 
     <!-- Star menu in the top bar (+ shortcut buttons when position = top bar) -->
@@ -27,7 +27,7 @@
                 <div t-if="this.overflowShortcuts.length" class="o_quick_shortcuts_overflow h-100 d-flex align-items-center">
                     <Dropdown position="'bottom-end'" menuClass="'o_quick_shortcuts_dropdown'">
                         <button type="button" class="o_quick_shortcuts_overflow_toggle" title="More shortcuts">
-                            <i class="fa fa-angle-double-down"/>
+                            <i class="oi" data-icon="keyboard_double_arrow_down"/>
                             <span class="o_quick_shortcuts_overflow_count ms-1" t-out="this.overflowShortcuts.length"/>
                         </button>
                         <t t-set-slot="content">
@@ -43,11 +43,11 @@
             </t>
             <Dropdown position="'bottom-end'" menuClass="'o_quick_shortcuts_dropdown'">
                 <button type="button" class="o_quick_shortcuts_toggle" title="Shortcuts">
-                    <i class="fa fa-star-o fa-lg"/>
+                    <i class="oi oi-lg" data-icon="star"/>
                 </button>
                 <t t-set-slot="content">
                     <DropdownItem onSelected="() => this.qs.addCurrent()" class="'o_quick_shortcuts_add fw-bold'">
-                        <i class="fa fa-fw fa-plus me-2"/>Add current screen
+                        <i class="oi oi-fw me-2" data-icon="add"/>Add current screen
                     </DropdownItem>
                     <t t-if="this.state.shortcuts.length">
                         <div class="dropdown-divider"/>
@@ -58,17 +58,17 @@
                                 <span class="o_quick_shortcut_remove text-muted px-1"
                                       title="Remove shortcut"
                                       t-on-click.stop="() => this.qs.remove(shortcut)">
-                                    <i class="fa fa-times"/>
+                                    <i class="oi" data-icon="close"/>
                                 </span>
                             </DropdownItem>
                         </t>
                     </t>
                     <div class="dropdown-divider"/>
                     <DropdownItem onSelected="() => this.toggleLayout()" class="'o_quick_shortcuts_layout'">
-                        <i t-att-class="'fa fa-fw me-2 ' + (this.inNavbar ? 'fa-square-o' : 'fa-check-square-o')"/>Show shortcuts in a separate bar
+                        <i class="oi oi-fw me-2" t-att-data-icon="this.inNavbar ? 'check_box_outline_blank' : 'check_box'"/>Show shortcuts in a separate bar
                     </DropdownItem>
                     <DropdownItem onSelected="() => this.qs.manage()" class="'o_quick_shortcuts_manage'">
-                        <i class="fa fa-fw fa-cog me-2"/>Manage shortcuts
+                        <i class="oi oi-fw me-2" data-icon="settings"/>Manage shortcuts
                     </DropdownItem>
                 </t>
             </Dropdown>
@@ -96,7 +96,7 @@
             <div t-if="this.overflowShortcuts.length" class="o_quick_shortcuts_bar_overflow flex-shrink-0">
                 <Dropdown position="'bottom-end'" menuClass="'o_quick_shortcuts_dropdown'">
                     <button type="button" class="btn btn-sm o_quick_shortcuts_bar_overflow_toggle" title="More shortcuts">
-                        <i class="fa fa-angle-double-down"/>
+                        <i class="oi" data-icon="keyboard_double_arrow_down"/>
                         <span class="ms-1" t-out="this.overflowShortcuts.length"/>
                     </button>
                     <t t-set-slot="content">

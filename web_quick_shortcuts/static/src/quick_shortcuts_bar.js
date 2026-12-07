@@ -1,4 +1,4 @@
-import { Component, onMounted, proxy, signal, useListener, useOnChange } from "@odoo/owl";
+import { Component, onMounted, onPatched, proxy, signal, useListener } from "@odoo/owl";
 import { useService } from "@web/core/utils/hooks";
 import { Dropdown } from "@web/core/dropdown/dropdown";
 import { DropdownItem } from "@web/core/dropdown/dropdown_item";
@@ -31,16 +31,11 @@ export class QuickShortcutsBar extends Component {
         const scheduleLayout = () => browser.requestAnimationFrame(() => this.computeLayout());
         const debouncedLayout = debounce(scheduleLayout, 120);
         useListener(window, "resize", debouncedLayout);
+        // Re-check after every render: the bar appears, buttons are added,
+        // removed, renamed or reordered. computeLayout only writes when the
+        // count changes, so this cannot loop.
         onMounted(scheduleLayout);
-        useOnChange(
-            () => [
-                this.isVisible,
-                this.barShortcuts.map((s) => `${s.id}:${s.name}:${s.write_date}`).join(","),
-            ],
-            () => {
-                scheduleLayout();
-            }
-        );
+        onPatched(scheduleLayout);
     }
 
     get barShortcuts() {

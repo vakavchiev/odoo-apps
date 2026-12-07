@@ -50,12 +50,13 @@ msgstr "Отказ"
 #: model_terms:ir.ui.view,arch_db:web_quick_shortcuts.web_quick_shortcut_view_form
 msgid ""
 "Click the image box on the right to upload your own picture (PNG, ICO, JPG, "
-"SVG). Without a picture, the Font Awesome icon is used, e.g. fa-truck, fa-"
-"users, fa-shopping-cart."
+"SVG). Without a picture, the icon is used: a Material Symbols name, e.g. "
+"local_shipping, group, shopping_cart (see fonts.google.com/icons)."
 msgstr ""
 "Щракнете върху квадратчето за картинка вдясно, за да качите собствена "
-"картинка (PNG, ICO, JPG, SVG). Без картинка се използва иконата от Font "
-"Awesome, напр. fa-truck, fa-users, fa-shopping-cart."
+"картинка (PNG, ICO, JPG, SVG). Без картинка се използва иконата: име от "
+"Material Symbols, напр. local_shipping, group, shopping_cart (вижте "
+"fonts.google.com/icons)."
 
 #. module: web_quick_shortcuts
 #: model_terms:ir.ui.view,arch_db:web_quick_shortcuts.web_quick_shortcut_copy_view_form
@@ -120,11 +121,11 @@ msgstr "Име за показване"
 #. module: web_quick_shortcuts
 #: model:ir.model.fields,help:web_quick_shortcuts.field_web_quick_shortcut__icon
 msgid ""
-"Font Awesome icon class, e.g. fa-shopping-cart, fa-truck, fa-users, fa-file-"
-"text-o."
+"Icon name from Material Symbols (fonts.google.com/icons), e.g. shopping_cart,"
+" local_shipping, group, description."
 msgstr ""
-"Клас на икона от Font Awesome, напр. fa-shopping-cart, fa-truck, fa-users, "
-"fa-file-text-o."
+"Име на икона от Material Symbols (fonts.google.com/icons), напр. "
+"shopping_cart, local_shipping, group, description."
 
 #. module: web_quick_shortcuts
 #: model:ir.model.fields,field_description:web_quick_shortcuts.field_web_quick_shortcut__id

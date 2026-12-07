@@ -44,7 +44,7 @@
                         </group>
                     </group>
                     <div class="text-muted">
-                        Click the image box on the right to upload your own picture (PNG, ICO, JPG, SVG). Without a picture, the Font Awesome icon is used, e.g. fa-truck, fa-users, fa-shopping-cart.
+                        Click the image box on the right to upload your own picture (PNG, ICO, JPG, SVG). Without a picture, the icon is used: a Material Symbols name, e.g. local_shipping, group, shopping_cart (see fonts.google.com/icons).
                     </div>
                 </sheet>
             </form>
@@ -61,7 +61,7 @@
             <list string="Quick Shortcuts" multi_edit="1">
                 <header>
                     <button name="action_open_copy_wizard" type="object" string="Copy to Users"
-                            class="btn-secondary" icon="fa-copy"/>
+                            class="btn-secondary" icon="content_copy"/>
                 </header>
                 <field name="sequence" widget="handle"/>
                 <field name="icon_image" widget="image" options="{'size': [24, 24]}" nolabel="1"/>
@@ -86,7 +86,7 @@
             <form string="Quick Shortcut">
                 <header>
                     <button name="action_open_copy_wizard" type="object" string="Copy to Users"
-                            icon="fa-copy" invisible="not id"/>
+                            icon="content_copy" invisible="not id"/>
                 </header>
                 <sheet>
                     <field name="icon_image" widget="image" class="oe_avatar" options="{'size': [64, 64], 'accepted_file_extensions': '.png,.ico,.jpg,.jpeg,.gif,.svg,.webp'}"/>

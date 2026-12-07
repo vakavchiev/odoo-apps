@@ -50,8 +50,8 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:web_quick_shortcuts.web_quick_shortcut_view_form
 msgid ""
 "Click the image box on the right to upload your own picture (PNG, ICO, JPG, "
-"SVG). Without a picture, the Font Awesome icon is used, e.g. fa-truck, fa-"
-"users, fa-shopping-cart."
+"SVG). Without a picture, the icon is used: a Material Symbols name, e.g. "
+"local_shipping, group, shopping_cart (see fonts.google.com/icons)."
 msgstr ""
 
 #. module: web_quick_shortcuts
@@ -112,8 +112,8 @@ msgstr ""
 #. module: web_quick_shortcuts
 #: model:ir.model.fields,help:web_quick_shortcuts.field_web_quick_shortcut__icon
 msgid ""
-"Font Awesome icon class, e.g. fa-shopping-cart, fa-truck, fa-users, fa-file-"
-"text-o."
+"Icon name from Material Symbols (fonts.google.com/icons), e.g. shopping_cart,"
+" local_shipping, group, description."
 msgstr ""
 
 #. module: web_quick_shortcuts

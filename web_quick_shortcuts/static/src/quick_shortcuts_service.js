@@ -5,6 +5,98 @@ import { user } from "@web/core/user";
 import { _t } from "@web/core/l10n/translation";
 
 export const MODEL = "web.quick.shortcut";
+
+/**
+ * Shortcuts created with older versions (or copied from an Odoo 18/19
+ * database) store a Font Awesome class such as "fa-truck". Odoo 20 only ships
+ * Material Symbols, so the most common ones are translated here.
+ */
+const FA_TO_MATERIAL = {
+    "fa-star": "star",
+    "fa-star-o": "star",
+    "fa-list": "list",
+    "fa-list-ul": "list",
+    "fa-th-large": "grid_view",
+    "fa-th": "grid_view",
+    "fa-file-text-o": "description",
+    "fa-file-text": "description",
+    "fa-file-o": "draft",
+    "fa-file": "draft",
+    "fa-calendar": "calendar_month",
+    "fa-table": "table_chart",
+    "fa-bar-chart": "bar_chart",
+    "fa-line-chart": "show_chart",
+    "fa-pie-chart": "pie_chart",
+    "fa-shopping-cart": "shopping_cart",
+    "fa-shopping-bag": "shopping_bag",
+    "fa-truck": "local_shipping",
+    "fa-users": "group",
+    "fa-user": "person",
+    "fa-address-book": "contacts",
+    "fa-address-card": "badge",
+    "fa-building": "business",
+    "fa-home": "home",
+    "fa-cog": "settings",
+    "fa-cogs": "settings",
+    "fa-wrench": "build",
+    "fa-money": "payments",
+    "fa-credit-card": "credit_card",
+    "fa-euro": "euro",
+    "fa-eur": "euro",
+    "fa-dollar": "attach_money",
+    "fa-usd": "attach_money",
+    "fa-cube": "inventory_2",
+    "fa-cubes": "inventory_2",
+    "fa-archive": "archive",
+    "fa-barcode": "barcode",
+    "fa-tag": "sell",
+    "fa-tags": "sell",
+    "fa-print": "print",
+    "fa-envelope": "mail",
+    "fa-envelope-o": "mail",
+    "fa-phone": "call",
+    "fa-search": "search",
+    "fa-plus": "add",
+    "fa-check": "check",
+    "fa-clock-o": "schedule",
+    "fa-calculator": "calculate",
+    "fa-book": "menu_book",
+    "fa-folder": "folder",
+    "fa-folder-open": "folder_open",
+    "fa-heart": "favorite",
+    "fa-bell": "notifications",
+    "fa-globe": "public",
+    "fa-desktop": "desktop_windows",
+    "fa-industry": "factory",
+    "fa-exchange": "swap_horiz",
+    "fa-refresh": "refresh",
+    "fa-undo": "undo",
+    "fa-bolt": "bolt",
+    "fa-gift": "redeem",
+    "fa-percent": "percent",
+    "fa-university": "account_balance",
+    "fa-bank": "account_balance",
+    "fa-handshake-o": "handshake",
+    "fa-briefcase": "work",
+    "fa-clipboard": "assignment",
+    "fa-tasks": "checklist",
+    "fa-copy": "content_copy",
+};
+
+export function toMaterialIcon(icon) {
+    if (!icon) {
+        return "star";
+    }
+    const name =
+        icon
+            .trim()
+            .split(/\s+/)
+            .find((c) => c !== "fa" && c !== "fa-fw" && c !== "fa-lg" && c !== "oi" && c !== "oi-fw") || "";
+    if (name.startsWith("fa-")) {
+        return FA_TO_MATERIAL[name] || "star";
+    }
+    return name.replace(/^oi-/, "") || "star";
+}
 const FIELDS = [
     "name",
     "action_id",
@@ -99,8 +191,9 @@ export const quickShortcutsService = {
                 return `/web/image/${MODEL}/${shortcut.id}/icon_image?unique=${unique}`;
             },
 
-            iconClass(shortcut) {
-                return `fa fa-fw ${shortcut.icon || "fa-star"}`;
+            /** Material Symbols name of the shortcut's icon (Odoo 20 has no Font Awesome). */
+            iconName(shortcut) {
+                return toMaterialIcon(shortcut.icon);
             },
 
             async addCurrent() {
