@@ -29,6 +29,7 @@ class WebQuickShortcutSetting(models.Model):
         required=True,
     )
 
-    _sql_constraints = [
-        ("user_uniq", "unique(user_id)", "Only one shortcuts setting per user is allowed."),
-    ]
+    _user_uniq = models.Constraint(
+        "unique(user_id)",
+        "Only one shortcuts setting per user is allowed.",
+    )
