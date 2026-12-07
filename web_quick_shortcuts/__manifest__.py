@@ -21,7 +21,7 @@ For administrators:
 * "Copy to users" - copy one or several shortcuts at once to selected users
 * Export and import shortcuts (gear icon > Export / Import records)
 """,
-    "version": "18.0.3.1.0",
+    "version": "18.0.3.1.2",
     "category": "Productivity",
     "license": "LGPL-3",
     "images": ["static/description/banner.png"],

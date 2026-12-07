@@ -63,16 +63,24 @@
 }
 
 // ---- Drag and drop ordering ------------------------------------------------
-.o_quick_shortcut_placeholder {
-    border: 1px dashed rgba($primary, 0.6) !important;
-    border-radius: 6px;
-    background-color: rgba($primary, 0.06);
+.o_quick_shortcut_btn,
+.o_quick_shortcuts_bar_btn {
+    &.o_quick_shortcut_dragging {
+        position: relative;
+        opacity: 0.85;
+        cursor: grabbing;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        background-color: $o-view-background-color;
+    }
+    &.o_quick_shortcut_drop_before {
+        box-shadow: inset 3px 0 0 0 $primary;
+    }
+    &.o_quick_shortcut_drop_after {
+        box-shadow: inset -3px 0 0 0 $primary;
+    }
 }
 
-.o_quick_shortcut_dragging {
-    opacity: 0.85;
-    border-radius: 6px;
-    background-color: $o-view-background-color;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-    z-index: 1100;
+body.o_quick_shortcut_body_dragging,
+body.o_quick_shortcut_body_dragging * {
+    cursor: grabbing !important;
 }

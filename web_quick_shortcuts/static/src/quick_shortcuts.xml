@@ -3,7 +3,7 @@
 
     <!-- Icon or uploaded picture of a shortcut -->
     <t t-name="web_quick_shortcuts.ShortcutIcon">
-        <img t-if="shortcut.icon_image" class="o_quick_shortcut_img" t-att-src="qs.imageUrl(shortcut)" alt=""/>
+        <img t-if="shortcut.icon_image" class="o_quick_shortcut_img" t-att-src="qs.imageUrl(shortcut)" alt="" draggable="false"/>
         <i t-else="" t-att-class="qs.iconClass(shortcut)"/>
     </t>
 
@@ -14,9 +14,11 @@
                 <t t-foreach="barShortcuts" t-as="shortcut" t-key="shortcut.id">
                     <button type="button"
                             class="o_quick_shortcut_btn o_nav_entry align-items-center"
-                            t-att-class="shortcut_index &lt; local.visibleCount ? 'd-flex' : 'd-none'"
+                            t-att-class="buttonClass(shortcut, shortcut_index)"
                             t-att-title="shortcut.name"
                             t-att-data-shortcut-id="shortcut.id"
+                            draggable="false"
+                            t-on-pointerdown="(ev) => dnd.onPointerDown(ev, shortcut)"
                             t-on-click="() => qs.open(shortcut)">
                         <t t-call="web_quick_shortcuts.ShortcutIcon"/>
                         <span class="o_quick_shortcut_label ms-1 d-none d-xl-inline text-truncate" t-esc="shortcut.name"/>
@@ -84,9 +86,14 @@
                                 'd-flex': shortcut_index &lt; local.visibleCount,
                                 'd-none': shortcut_index &gt;= local.visibleCount,
                                 'active': isCurrent(shortcut),
+                                'o_quick_shortcut_dragging': dnd.state.dragId === shortcut.id,
+                                'o_quick_shortcut_drop_before': dnd.state.overId === shortcut.id and dnd.state.before,
+                                'o_quick_shortcut_drop_after': dnd.state.overId === shortcut.id and !dnd.state.before,
                             }"
                             t-att-title="shortcut.name"
                             t-att-data-shortcut-id="shortcut.id"
+                            draggable="false"
+                            t-on-pointerdown="(ev) => dnd.onPointerDown(ev, shortcut)"
                             t-on-click="() => qs.open(shortcut)">
                         <t t-call="web_quick_shortcuts.ShortcutIcon"/>
                         <span class="o_quick_shortcut_label ms-1 text-truncate" t-esc="shortcut.name"/>
