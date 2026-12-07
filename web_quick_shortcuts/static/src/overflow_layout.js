@@ -1,5 +1,3 @@
-/** @odoo-module **/
-
 /**
  * Returns how many items (with the given widths) fit in `free` pixels,
  * keeping room for an overflow toggle when not all of them fit.

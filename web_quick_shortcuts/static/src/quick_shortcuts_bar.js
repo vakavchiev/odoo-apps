@@ -1,6 +1,4 @@
-/** @odoo-module **/
-
-import { Component, onMounted, useEffect, useExternalListener, useRef, useState } from "@odoo/owl";
+import { Component, onMounted, proxy, signal, useListener, useOnChange } from "@odoo/owl";
 import { useService } from "@web/core/utils/hooks";
 import { Dropdown } from "@web/core/dropdown/dropdown";
 import { DropdownItem } from "@web/core/dropdown/dropdown_item";
@@ -20,24 +18,28 @@ const OVERFLOW_TOGGLE_WIDTH = 56;
 export class QuickShortcutsBar extends Component {
     static template = "web_quick_shortcuts.Bar";
     static components = { Dropdown, DropdownItem };
-    static props = {};
+
+    items = signal.ref();
 
     setup() {
         this.qs = useService("quick_shortcuts");
-        this.state = useState(this.qs.state);
-        this.itemsRef = useRef("items");
-        this.local = useState({ visibleCount: 0 });
+        this.state = this.qs.state;
+        this.local = proxy({ visibleCount: 0 });
 
         this.dnd = useShortcutDragDrop(this.qs);
 
         const scheduleLayout = () => browser.requestAnimationFrame(() => this.computeLayout());
-        useExternalListener(window, "resize", debounce(scheduleLayout, 120));
+        const debouncedLayout = debounce(scheduleLayout, 120);
+        useListener(window, "resize", debouncedLayout);
         onMounted(scheduleLayout);
-        useEffect(
+        useOnChange(
+            () => [
+                this.isVisible,
+                this.barShortcuts.map((s) => `${s.id}:${s.name}:${s.write_date}`).join(","),
+            ],
             () => {
                 scheduleLayout();
-            },
-            () => [this.isVisible, this.barShortcuts.map((s) => `${s.id}:${s.name}:${s.write_date}`).join(",")]
+            }
         );
     }
 
@@ -50,7 +52,6 @@ export class QuickShortcutsBar extends Component {
     }
 
     isCurrent(shortcut) {
-        // Read through this.state so the bar re-renders when the screen changes.
         const current = this.state.currentKey;
         return Boolean(current) && current === this.qs.keyOf(shortcut);
     }
@@ -59,8 +60,18 @@ export class QuickShortcutsBar extends Component {
         return this.barShortcuts.slice(this.local.visibleCount);
     }
 
+    buttonClass(shortcut, index) {
+        const visible = index < this.local.visibleCount;
+        return {
+            "d-flex": visible,
+            "d-none": !visible,
+            active: this.isCurrent(shortcut),
+            ...this.dnd.classOf(shortcut),
+        };
+    }
+
     computeLayout() {
-        const items = this.itemsRef.el;
+        const items = this.items();
         if (!items || !items.isConnected) {
             return;
         }

@@ -1,6 +1,4 @@
-/** @odoo-module **/
-
-import { reactive } from "@odoo/owl";
+import { proxy } from "@odoo/owl";
 import { registry } from "@web/core/registry";
 import { router } from "@web/core/browser/router";
 import { user } from "@web/core/user";
@@ -27,7 +25,7 @@ export const quickShortcutsService = {
     dependencies: ["orm", "action", "menu", "notification"],
 
     start(env, { orm, action, menu, notification }) {
-        const state = reactive({
+        const state = proxy({
             shortcuts: [],
             layout: "bar",
             loaded: false,

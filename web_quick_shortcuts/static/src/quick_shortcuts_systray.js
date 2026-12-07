@@ -1,14 +1,4 @@
-/** @odoo-module **/
-
-import {
-    Component,
-    onMounted,
-    onWillUnmount,
-    useEffect,
-    useExternalListener,
-    useRef,
-    useState,
-} from "@odoo/owl";
+import { Component, onMounted, onWillUnmount, proxy, signal, useListener, useOnChange } from "@odoo/owl";
 import { registry } from "@web/core/registry";
 import { useService } from "@web/core/utils/hooks";
 import { Dropdown } from "@web/core/dropdown/dropdown";
@@ -30,20 +20,20 @@ const SAFETY_GAP = 8;
 export class QuickShortcutsSystray extends Component {
     static template = "web_quick_shortcuts.Systray";
     static components = { Dropdown, DropdownItem };
-    static props = {};
+
+    root = signal.ref();
 
     setup() {
         this.qs = useService("quick_shortcuts");
-        this.state = useState(this.qs.state);
+        this.state = this.qs.state;
         this.ui = useService("ui");
-        this.rootRef = useRef("root");
-        this.local = useState({ visibleCount: 0 });
+        this.local = proxy({ visibleCount: 0 });
 
         this.dnd = useShortcutDragDrop(this.qs);
 
         const scheduleLayout = () => browser.requestAnimationFrame(() => this.computeLayout());
         this.debouncedLayout = debounce(scheduleLayout, 120);
-        useExternalListener(window, "resize", this.debouncedLayout);
+        useListener(window, "resize", this.debouncedLayout);
         const onAppChanged = () => browser.setTimeout(scheduleLayout, 50);
         this.env.bus.addEventListener("MENUS:APP-CHANGED", onAppChanged);
         onWillUnmount(() => {
@@ -51,11 +41,14 @@ export class QuickShortcutsSystray extends Component {
             this.debouncedLayout.cancel();
         });
         onMounted(scheduleLayout);
-        useEffect(
+        useOnChange(
+            () => [
+                this.state.layout,
+                this.barShortcuts.map((s) => `${s.id}:${s.name}:${s.write_date}`).join(","),
+            ],
             () => {
                 scheduleLayout();
-            },
-            () => [this.state.layout, this.barShortcuts.map((s) => `${s.id}:${s.name}:${s.write_date}`).join(",")]
+            }
         );
     }
 
@@ -76,7 +69,7 @@ export class QuickShortcutsSystray extends Component {
      * section of the current app's menu into Odoo's "+" overflow menu.
      */
     computeLayout() {
-        const root = this.rootRef.el;
+        const root = this.root();
         if (!root || !root.isConnected) {
             return;
         }

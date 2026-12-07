@@ -1,0 +1,5 @@
+id,name,model_id,group_id/id,operation,domain
+access_web_quick_shortcut_user,web.quick.shortcut own,web.quick.shortcut,base.group_user,crud,"[('user_id', '=', user.id)]"
+access_web_quick_shortcut_admin,web.quick.shortcut admin,web.quick.shortcut,base.group_system,crud,
+access_web_quick_shortcut_setting_admin,web.quick.shortcut.setting admin,web.quick.shortcut.setting,base.group_system,crud,
+access_web_quick_shortcut_copy_admin,web.quick.shortcut.copy admin,web.quick.shortcut.copy,base.group_system,crud,

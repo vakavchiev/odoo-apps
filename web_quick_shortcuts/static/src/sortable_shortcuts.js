@@ -1,6 +1,4 @@
-/** @odoo-module **/
-
-import { useState, onWillUnmount } from "@odoo/owl";
+import { onWillUnmount, proxy } from "@odoo/owl";
 
 const DRAG_THRESHOLD = 6; // px the pointer must move before a drag starts
 
@@ -12,14 +10,10 @@ const DRAG_THRESHOLD = 6; // px the pointer must move before a drag starts
  * hover events and is not disturbed when the bar re-renders while dragging.
  * A simple click (moving less than DRAG_THRESHOLD px) still opens the shortcut.
  *
- * Usage in a template, on each shortcut button:
- *   t-on-pointerdown="(ev) => dnd.onPointerDown(ev, shortcut)"
- *   and the classes from dnd.classOf(shortcut)
- *
  * @param {Object} qs the quick_shortcuts service
  */
 export function useShortcutDragDrop(qs) {
-    const state = useState({ dragId: false, overId: false, before: true });
+    const state = proxy({ dragId: false, overId: false, before: true });
     let current = null;
 
     const buttonsOf = (container, draggedEl) =>
@@ -40,7 +34,6 @@ export function useShortcutDragDrop(qs) {
             }
         }
         if (!overId && buttons.length) {
-            // Pointer beyond the first / last button.
             const first = buttons[0].getBoundingClientRect();
             const last = buttons[buttons.length - 1].getBoundingClientRect();
             if (x < first.left) {
@@ -113,9 +106,8 @@ export function useShortcutDragDrop(qs) {
         const before = state.before;
         finish();
         if (!dragging) {
-            return; // a normal click: let it through
+            return;
         }
-        // The click that follows the drop must not open the shortcut.
         window.addEventListener("click", stopClick, { capture: true, once: true });
         setTimeout(() => window.removeEventListener("click", stopClick, true), 0);
         if (overId) {
